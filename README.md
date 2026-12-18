@@ -2,9 +2,15 @@
 
 Leafmark is a Flask book discovery app backed by the Week 2 models. Search for a title or author, select a book and compare four hybrid recommendations with four titles that have similar reader ratings. Browse the two top-50 lists or save up to 100 books in the current browser.
 
+## Live on Render
+
+[Open Leafmark](https://leafmark-708.onrender.com/) · [Health check](https://leafmark-708.onrender.com/health) · [Try 1984](https://leafmark-708.onrender.com/recommend?id=0451524934)
+
+Render hosts the Flask service on Free compute in Oregon. The first visit after inactivity can take longer while the service wakes up. The GitHub source branch is named `week3-heroku` for historical reasons. Deploys are manual. To release an update, run the tests, push to this branch and select **Manual Deploy → Deploy latest commit** for leafmark-708 in Render. Verify /health, search and both recommendation modes. The checked-in render.yaml documents the configuration for reproducing the service. No database or persistent disk is required.
+
 ## Run locally
 
-Use Python 3.13 for parity with the Heroku configuration. The web app requires only the checked-in catalog, app.py, templates, static assets and web dependencies.
+Use Python 3.13 for parity with Render. The web app requires only the checked-in catalog, app.py, templates, static assets and web dependencies.
 
 ~~~powershell
 python -m pip install -r requirements.txt
@@ -22,7 +28,7 @@ The web server reads catalog.json. It contains public book details and precomput
 - **Similar ratings** retrieves the four closest title vectors in the original cosine matrix. It covers 706 of the 707 starting titles. The additional starting title only has hybrid picks. Other suggested books link out to Open Library when no further lookup is available.
 - **Highest rated** averages explicit ratings. **Popularity** reproduces the tutorial score including zero feedback. Both require at least 250 interactions. Search covers the starting titles, not every edition in the training data.
 
-## Heroku release
+## Optional Heroku configuration
 
 The Python build uses .python-version, requirements.txt and the root Procfile. Gunicorn listens on the assigned PORT. No paid add-ons are required. Use an authorized existing app with funded web capacity. Check the target and current release before deploying since this replaces the running app. From the Week 3 branch, after Heroku sign-in and setting HEROKU_APP to the intended name, run
 
