@@ -1,4 +1,4 @@
-# Leafmark | Project 708 · Week 3
+# Leafmark | P735 Book Recommendation · Week 3
 
 Leafmark is a Flask book discovery app backed by the Week 2 models. Search for a title or author, select a book and compare four hybrid recommendations with four titles that have similar reader ratings. Browse the two top-50 lists or save up to 100 books in the current browser.
 
@@ -43,13 +43,15 @@ heroku open /health --app $env:HEROKU_APP
 
 Expect status ok and 707 searchable titles in this snapshot. Verify both recommendation modes for 1984, unknown-title handling and bookmarks on the public URL. If the deployment fails, inspect the build log and `heroku logs --tail --app $env:HEROKU_APP`. For a regression, roll back to the previous known-good release from the Heroku dashboard.
 
-## Week 1 | Book Recommender System
+## Week 1 | Book Recommendation
 
 Week 1 prepares reader activity for book discovery. A future popularity list needs evidence of reach, while personalized suggestions need trustworthy links between readers and editions.
 
 [Open the notebook](notebooks/Week_1_EDA_and_Data_Cleaning.ipynb) · [Charts and findings](reports/EDA_Report.md) · [Review notes](reports/Week_1_Review_Notes.md) · [Validation](reports/Data_Validation_Report.md)
 
 ## Run in Google Colab
+
+Both notebooks prefer `MyDrive/Project_735/` if present. The existing folder below continues to work without renaming.
 
 Upload the [Week 2 notebook](notebooks/Week_2_Hybrid_Recommendation.ipynb) to `MyDrive/Project_708/ipynb/`. Open it with Google Colab, choose **Runtime → Run all**, and allow Drive access. You can start directly with Week 2 if `MyDrive/Project_708/data/processed/` contains both `Final_Merged_Dataset.csv` and `Book_Metadata.csv`. No source folder, repository checkout or local setup is required.
 

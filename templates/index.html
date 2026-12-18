@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if seed %}Books like {{ books[seed].title }}{% else %}Discover your next read{% endif %} · Leafmark</title>
+<title>{% if seed %}Books like {{ books[seed].title }}{% else %}Discover your next read{% endif %} · P735 Book Recommendation</title>
 <link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script>
 </head>
 <body data-page="{{ page }}">
@@ -22,7 +22,7 @@
 <section class="hero {{ 'short' if page!='home' }}">
 <div class="intro">
 {% if page=='home' %}
-<div class="eyebrow"><i></i> Book discovery</div>
+<div class="eyebrow"><i></i> P735 Book Recommendation</div>
 <h1>Find your next<br><em>favorite book.</em></h1>
 <p>Start with a book you love. Get four picks to read next.</p>
 {% else %}<h1>Find similar books</h1><p>Search {{ seeds|length }} titles by book or author.</p>{% endif %}
@@ -71,6 +71,6 @@
 {% if not items %}<div class="empty">{{ 'Your shelf is empty. Bookmark a book to save it here.' if page=='saved' else 'No matching title or author. Try fewer words or check the spelling.' }} <a href="/">Browse the top 50</a></div>{% endif %}
 </section>
 </main>
-<footer class="wrap">Leafmark · Project 708 <a href="https://openlibrary.org/">Covers from Open Library ↗</a></footer>
+<footer class="wrap">Leafmark · P735 Book Recommendation <a href="https://openlibrary.org/">Covers from Open Library ↗</a></footer>
 <div role="status" id="notice" hidden></div>
 </body></html>

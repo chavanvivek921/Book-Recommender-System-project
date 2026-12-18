@@ -41,7 +41,7 @@ def load(name):
 
 
 md(
-    "# Project 708 · Book recommendations\n## Week 1 | From raw records to linked interactions\nRun all cells in order from the project or notebooks directory. Place Books.csv, Users.csv and Ratings.csv in data/raw. Outputs contain reader data. Keep the executed version local.\n\nWe measure engagement at edition level. Only scores from 1 through 10 measure stated preference."
+    "# P735 Book Recommendation\n## Week 1 | From raw records to linked interactions\nRun all cells in order from the project or notebooks directory. Place Books.csv, Users.csv and Ratings.csv in data/raw. Outputs contain reader data. Keep the executed version local.\n\nWe measure engagement at edition level. Only scores from 1 through 10 measure stated preference."
 )
 head, body = load("data_preprocessing")
 code(

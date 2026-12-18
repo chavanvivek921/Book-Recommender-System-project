@@ -17,7 +17,7 @@ def setup(week):
     )
     return [
         nb.v4.new_markdown_cell(
-            "## Connect Google Drive and prepare the runtime\nChoose **Runtime → Run all** and authorize Drive. This notebook installs missing dependencies, mounts Drive and uses `/content/drive/MyDrive/Project_708/`. The notebook can stay in `ipynb/`. The required inputs under `data/"
+            "## Connect Google Drive and prepare the runtime\nChoose **Runtime → Run all** and authorize Drive. This notebook installs missing dependencies, mounts Drive and uses `MyDrive/Project_735/` when present, otherwise your existing `MyDrive/Project_708/`. The notebook can stay in `ipynb/`. The required inputs under `data/"
             + folder
             + "/` are "
             + ", ".join(files)
@@ -38,7 +38,9 @@ except ImportError:
         ROOT = ROOT.parent
 else:
     drive.mount('/content/drive')
-    ROOT = Path('/content/drive/MyDrive/Project_708/')
+    ROOT = Path('/content/drive/MyDrive/Project_735/')
+    if not ROOT.is_dir():
+        ROOT = ROOT.with_name('Project_708')
 
 inputs = [ROOT / 'data' / %r / name for name in %r]
 missing = [str(p) for p in inputs if not p.is_file()]
@@ -56,7 +58,7 @@ print({p.split('>')[0]: version(p.split('>')[0]) for p in requirements})"""
 def prepare_week1(doc):
     doc.cells[
         0
-    ].source = """# Project 708 · Week 1 | Data cleaning and exploration
+    ].source = """# P735 Book Recommendation · Week 1 | Data cleaning and exploration
 Start here to regenerate the seven processed CSVs from the original files. Existing processed exports and reports will be refreshed. Raw files remain unchanged. The outputs include individual reader examples, so keep executed copies private."""
     first = doc.cells[1]
     first.source = (

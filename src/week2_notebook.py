@@ -22,7 +22,7 @@ def code(s):
 
 
 md(
-    """# Project 708 · Week 2
+    """# P735 Book Recommendation · Week 2
 ## Can reader history and book descriptions improve recommendations?
 We have two questions. Can we predict a reader's score on a 1–10 scale? Can we place a book they rated at least 8 among ten suggestions? The two tasks need different metrics and separate predictions.
 
