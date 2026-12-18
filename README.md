@@ -1,6 +1,45 @@
-# Project 708 | Book Recommender System
+# Leafmark | Project 708 · Week 3
 
-Week 1 prepares reader activity for book discovery. A future popularity list needs evidence of reach, while personalized suggestions need trustworthy links between readers and editions. This project separates those signals and stops before model development.
+Leafmark is a Flask book discovery app backed by the Week 2 models. Search for a title or author, select a book and compare four hybrid recommendations with four titles that have similar reader ratings. Browse the two top-50 lists or save up to 100 books in the current browser.
+
+## Run locally
+
+Use Python 3.13 for parity with the Heroku configuration. The web app requires only the checked-in catalog, app.py, templates, static assets and web dependencies.
+
+~~~powershell
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python app.py
+~~~
+
+Open http://127.0.0.1:5000/ or set PORT to choose another port. The app uses no database. Bookmarks use local browser storage. Viewing a shelf sends its ISBN list to the app in the URL. Cover requests go directly to Open Library and may fail or be rate limited. A typographic cover remains visible when no image loads.
+
+## Model handoff
+
+The web server reads catalog.json. It contains public book details and precomputed recommendations, without individual reader IDs or histories. Rebuild it locally after retraining with the trusted Week 2 model artifacts using the analysis environment and `python src/export_web.py`.
+
+- **Hybrid picks** represent a new visitor who likes the selected title. The exporter picks the most observed ISBN for that title, projects a one-book profile into the learned SVD space and combines the five Week 2 signals. Only historical readers contribute as neighbors. Duplicate title strings and the input are excluded. Personal history and saved books are not used to rank. The Week 2 historical-user metrics do not measure this one-book interface.
+- **Similar ratings** retrieves the four closest title vectors in the original cosine matrix. It covers 706 of the 707 starting titles. The additional starting title only has hybrid picks. Other suggested books link out to Open Library when no further lookup is available.
+- **Highest rated** averages explicit ratings. **Popularity** reproduces the tutorial score including zero feedback. Both require at least 250 interactions. Search covers the starting titles, not every edition in the training data.
+
+## Heroku release
+
+The Python build uses .python-version, requirements.txt and the root Procfile. Gunicorn listens on the assigned PORT. No paid add-ons are required. Use an authorized existing app with funded web capacity. Check the target and current release before deploying since this replaces the running app. From the Week 3 branch, after Heroku sign-in and setting HEROKU_APP to the intended name, run
+
+~~~powershell
+heroku apps:info --app $env:HEROKU_APP
+heroku releases --app $env:HEROKU_APP
+heroku git:remote --app $env:HEROKU_APP
+git push heroku HEAD:main
+heroku ps --app $env:HEROKU_APP
+heroku open /health --app $env:HEROKU_APP
+~~~
+
+Expect status ok and 707 searchable titles in this snapshot. Verify both recommendation modes for 1984, unknown-title handling and bookmarks on the public URL. If the deployment fails, inspect the build log and `heroku logs --tail --app $env:HEROKU_APP`. For a regression, roll back to the previous known-good release from the Heroku dashboard.
+
+## Week 1 | Book Recommender System
+
+Week 1 prepares reader activity for book discovery. A future popularity list needs evidence of reach, while personalized suggestions need trustworthy links between readers and editions.
 
 [Open the notebook](notebooks/Week_1_EDA_and_Data_Cleaning.ipynb) · [Charts and findings](reports/EDA_Report.md) · [Review notes](reports/Week_1_Review_Notes.md) · [Validation](reports/Data_Validation_Report.md)
 
@@ -19,7 +58,7 @@ Use Python 3.14 (tested on 3.14.6). From the repository root, put the three orig
 ~~~powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-analysis.txt
 python src/notebook.py
 python src/verify.py
 ~~~
@@ -74,7 +113,7 @@ The possible matrix has 24,841,764,600 cells and is 99.995850% empty. Keep the i
 Use the Week 1 environment and refresh requirements. From the repository root run
 
 ~~~powershell
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-analysis.txt
 python src/week2.py
 python src/week2_notebook.py
 python src/recommend.py 276725
