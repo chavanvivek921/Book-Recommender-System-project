@@ -1,0 +1,4 @@
+Split,Rows,Explicit,Relevant,Users,ColdUserRows,ColdItemRows
+train,721690,268369,156463,75599,0,0
+validation,206197,77143,44985,37245,11923,36829
+test,103099,38279,22320,24520,5999,18201

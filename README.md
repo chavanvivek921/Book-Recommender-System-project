@@ -58,3 +58,20 @@ The final table has **1,030,986 unique pairs**, 92,100 readers and 269,726 editi
 ## Week 2 handoff
 
 The possible matrix has 24,841,764,600 cells and is 99.995850% empty. Keep the interaction table sparse. The 811 users above 200 events and 2,163 editions with at least 50 events are exploratory counts only. All eligible pairs remain. Use [the top 50](reports/Top_50_Popular_Books.csv) for descriptive review. Rebuild popularity statistics within the training split before any future evaluation.
+
+## Week 2 | Hybrid recommendations
+
+[Notebook](notebooks/Week_2_Hybrid_Recommendation.ipynb) · [Model comparison](reports/week2/Results.md)
+
+Use the Week 1 environment and refresh requirements. From the repository root run
+
+~~~powershell
+python -m pip install -r requirements.txt
+python src/week2.py
+python src/week2_notebook.py
+python src/recommend.py 276725
+~~~
+
+The training script needs only Final_Merged_Dataset.csv and Book_Metadata.csv under data/processed. It produces the split audit, model comparisons, selected weights by name and a local models/hybrid.joblib file. Load only artifacts you generated yourself. The notebook builder recreates the notebook from source and executes it using the saved model when available. The notebook also supports direct training with RETRAIN set to True. Regenerate after changing data or model code.
+
+Replace the example number with a User-ID. The command returns ten unseen editions with estimated scores. New IDs get popular books. The recommendation order is based on ranking scores, while the displayed ratings come from a separate predictor. Different editions of one title may appear. No web application is required.
