@@ -169,8 +169,15 @@ for name in tm.FILES:
     path=w.LOCAL/(name+'.pkl')
     print(path.name, path.stat().st_size,'bytes')
 print('All four local exports loaded successfully.')""")
+from colab_cells import prepare_week2
+
+prepare_week2(doc)
 nb.validate(doc)
 nb.write(doc, path)
+import sys
+
+if "--build-only" in sys.argv:
+    sys.exit(0)
 NotebookClient(
     doc,
     timeout=1800,

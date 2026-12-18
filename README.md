@@ -4,6 +4,14 @@ Week 1 prepares reader activity for book discovery. A future popularity list nee
 
 [Open the notebook](notebooks/Week_1_EDA_and_Data_Cleaning.ipynb) · [Charts and findings](reports/EDA_Report.md) · [Review notes](reports/Week_1_Review_Notes.md) · [Validation](reports/Data_Validation_Report.md)
 
+## Run in Google Colab
+
+Upload the [Week 2 notebook](notebooks/Week_2_Hybrid_Recommendation.ipynb) to `MyDrive/Project_708/ipynb/`. Open it with Google Colab, choose **Runtime → Run all**, and allow Drive access. You can start directly with Week 2 if `MyDrive/Project_708/data/processed/` contains both `Final_Merged_Dataset.csv` and `Book_Metadata.csv`. No source folder, repository checkout or local setup is required.
+
+To regenerate the processed files, first run the [Week 1 notebook](notebooks/Week_1_EDA_and_Data_Cleaning.ipynb) with Books.csv, Ratings.csv and Users.csv under `MyDrive/Project_708/data/raw/`. Wait for Week 1 to finish before starting Week 2.
+
+Week 2 saves hybrid.joblib, four Pickle files and two validation manifests in `Project_708/models/`. Evaluation tables and the comparison chart go in `Project_708/reports/week2/`. Compatible saved artifacts are reused. Missing outputs, changes to either CSV or incompatible runtime versions trigger a fresh fit. Use only model files you trust. To force a fresh fit after editing the algorithms, set RETRAIN to True. Use `recommend_reader(user_id)` for a personalized list or `recommend("1984")` for similar titles.
+
 ## Reproduce on Windows
 
 Use Python 3.14 (tested on 3.14.6). From the repository root, put the three original UTF-8 CSV files in data/raw with the names below. Keep the source copies unchanged. The public repository excludes row-level data and executed previews.

@@ -104,8 +104,15 @@ assert len(x)==books.Explicit.sum()
 assert not m.duplicated(keys).any()
 print('All linked counts reconcile.')"""
 )
+from colab_cells import prepare_week1
+
+prepare_week1(doc)
 nb.validate(doc)
 nb.write(doc, path)
+import sys
+
+if "--build-only" in sys.argv:
+    sys.exit(0)
 NotebookClient(
     doc,
     timeout=600,
