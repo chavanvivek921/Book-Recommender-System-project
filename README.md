@@ -1,4 +1,4 @@
-# Project 708 | Book Recommender System
+# Project 735 | Book Recommender System
 
 Week 1 prepares reader activity for book discovery. A future popularity list needs evidence of reach, while personalized suggestions need trustworthy links between readers and editions. This project separates those signals and stops before model development.
 
