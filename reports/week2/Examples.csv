@@ -1,0 +1,25 @@
+Input,Book-Title,Book-Author,Image-URL-M,Cosine
+1984,Animal Farm,George Orwell,http://images.amazon.com/images/P/0451526341.01.MZZZZZZZ.jpg,0.2702651619911194
+1984,The Handmaid's Tale,Margaret Atwood,http://images.amazon.com/images/P/0449212602.01.MZZZZZZZ.jpg,0.26396194100379944
+1984,Brave New World,Aldous Huxley,http://images.amazon.com/images/P/0060809833.01.MZZZZZZZ.jpg,0.23669375479221344
+1984,"The Vampire Lestat (Vampire Chronicles, Book II)",ANNE RICE,http://images.amazon.com/images/P/0345313860.01.MZZZZZZZ.jpg,0.23299390077590942
+Animal Farm,1984,George Orwell,http://images.amazon.com/images/P/0451524934.01.MZZZZZZZ.jpg,0.2702651619911194
+Animal Farm,"Angus, Thongs and Full-Frontal Snogging: Confessions of Georgia Nicolson",Louise Rennison,http://images.amazon.com/images/P/0064472272.01.MZZZZZZZ.jpg,0.24164046347141266
+Animal Farm,Midnight,Dean R. Koontz,http://images.amazon.com/images/P/0425118703.01.MZZZZZZZ.jpg,0.23625709116458893
+Animal Farm,Second Nature,Alice Hoffman,http://images.amazon.com/images/P/0399139087.01.MZZZZZZZ.jpg,0.2189704030752182
+The Da Vinci Code,Angels &amp; Demons,Dan Brown,http://images.amazon.com/images/P/0671027360.01.MZZZZZZZ.jpg,0.28823989629745483
+The Da Vinci Code,Touching Evil,Kay Hooper,http://images.amazon.com/images/P/0553583441.01.MZZZZZZZ.jpg,0.2374884933233261
+The Da Vinci Code,Saving Faith,David Baldacci,http://images.amazon.com/images/P/0446608890.01.MZZZZZZZ.jpg,0.22112199664115906
+The Da Vinci Code,The Sweet Potato Queens' Book of Love,JILL CONNER BROWNE,http://images.amazon.com/images/P/0609804138.01.MZZZZZZZ.jpg,0.21344488859176636
+Message in a Bottle,Nights in Rodanthe,Nicholas Sparks,http://images.amazon.com/images/P/0446531332.01.MZZZZZZZ.jpg,0.3155079185962677
+Message in a Bottle,The Mulberry Tree,Jude Deveraux,http://images.amazon.com/images/P/0743437640.01.MZZZZZZZ.jpg,0.28288954496383667
+Message in a Bottle,A Walk to Remember,Nicholas Sparks,http://images.amazon.com/images/P/0446608955.01.MZZZZZZZ.jpg,0.27696484327316284
+Message in a Bottle,River's End,Nora Roberts,http://images.amazon.com/images/P/0515127833.01.MZZZZZZZ.jpg,0.2640931308269501
+The Hobbit,"The Two Towers (The Lord of the Rings, Part 2)",J.R.R. TOLKIEN,http://images.amazon.com/images/P/0345339711.01.MZZZZZZZ.jpg,0.23817887902259827
+The Hobbit,"The Fellowship of the Ring (The Lord of the Rings, Part 1)",J.R.R. TOLKIEN,http://images.amazon.com/images/P/0345339703.01.MZZZZZZZ.jpg,0.18947207927703857
+The Hobbit,Where the Red Fern Grows,Wilson Rawls,http://images.amazon.com/images/P/0553274295.01.MZZZZZZZ.jpg,0.18581682443618774
+The Hobbit,One for the Money (A Stephanie Plum Novel),Janet Evanovich,http://images.amazon.com/images/P/0312990456.01.MZZZZZZZ.jpg,0.17698229849338531
+Harry Potter and the Chamber of Secrets,Harry Potter and the Prisoner of Azkaban (Book 3),J. K. Rowling,http://images.amazon.com/images/P/0439136350.01.MZZZZZZZ.jpg,0.6089507341384888
+Harry Potter and the Chamber of Secrets,Harry Potter and the Goblet of Fire (Book 4),J. K. Rowling,http://images.amazon.com/images/P/0439139597.01.MZZZZZZZ.jpg,0.5706402063369751
+Harry Potter and the Chamber of Secrets,Harry Potter and the Sorcerer's Stone (Harry Potter (Paperback)),J. K. Rowling,http://images.amazon.com/images/P/059035342X.01.MZZZZZZZ.jpg,0.47989094257354736
+Harry Potter and the Chamber of Secrets,Harry Potter and the Sorcerer's Stone (Book 1),J. K. Rowling,http://images.amazon.com/images/P/0590353403.01.MZZZZZZZ.jpg,0.44748610258102417

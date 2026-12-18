@@ -127,6 +127,48 @@ for table in [suggestions,fallback]:
     display(table)
 assert fallback.Method.eq('Popularity fallback').all()
 print('Verified known-reader and new-reader recommendations.')""")
+md(
+    """## 6 · Popularity by title and item cosine
+Join on ISBN first. Then combine exact title strings across editions for the tutorial. This can combine unrelated books that share a title. The first catalog edition supplies display details.
+
+The tutorial counts every interaction toward 250 and averages zeros too. Its score mixes engagement with preference. The second list keeps the same minimum activity but averages explicit ratings only. Use the latter to discuss reader satisfaction."""
+)
+code("""del bundle, model, text, users, books
+import title_models as tm
+import inspect
+print(inspect.getsource(tm.build))
+if RETRAIN or not all((w.LOCAL / (n+'.pkl')).exists() for n in tm.FILES):
+    with threadpool_limits(1):
+        tm.run()
+title_bundle=tm.load_models()
+popular,pt,catalog,similarity=title_bundle
+assert popular.shape==(50,5) and popular.num_ratings.min()>=250
+display(popular, pd.read_csv(w.OUT/'Top_50_Explicit.csv').head(10))""")
+md(
+    """## 7 · Book–reader pivot and cosine
+First keep readers with more than 200 records, then keep titles with at least 50 remaining records. Multiple scores per reader and title are averaged. The tutorial fills empty cells with zero, making them indistinguishable from implicit events. The hybrid retains an independent exposure history.
+
+Cosine is the dot product of two rating vectors divided by the product of their lengths. The diagonal is excluded by index when retrieving neighbors."""
+)
+code("""print('Pivot dimensions',pt.shape,'Similarity dimensions',similarity.shape)
+display(pt.iloc[:6,:8])
+assert similarity.shape==(len(pt),len(pt))
+assert np.allclose(similarity,similarity.T,atol=1e-5)
+print(inspect.getsource(tm.recommend))
+def recommend(book_name):
+    return tm.recommend(book_name,title_bundle)
+display(pd.DataFrame(recommend('1984')))
+assert recommend('missing title xyz')==[]
+display(pd.read_csv(w.OUT/'Examples.csv'))""")
+md(
+    """## 8 · Evaluate four-title lists
+Use the same training and test indices as the hybrid. Each reader needs a training title rated at least 8 in the filtered pivot and an unseen test title rated at least 8. Use the highest-rated eligible seed with ISBN as tie-breaker. Remove all seen titles before selecting four. Relevance includes titles beyond the filtered pivot. Macro F1 averages each reader's harmonic mean. Coverage divides distinct suggested titles by all distinct catalog titles. The hybrid's coverage is measured at edition level. Do not compare these different populations and cutoffs directly."""
+)
+code("""display(report('title_test'))
+for name in tm.FILES:
+    path=w.LOCAL/(name+'.pkl')
+    print(path.name, path.stat().st_size,'bytes')
+print('All four local exports loaded successfully.')""")
 nb.validate(doc)
 nb.write(doc, path)
 NotebookClient(

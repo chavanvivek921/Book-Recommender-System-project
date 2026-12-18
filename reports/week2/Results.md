@@ -28,3 +28,22 @@ Across all 38,279 explicit test scores, the selected predictor had RMSE **1.5898
 ![Held-out model comparison](test_comparison.png)
 
 See [split details](split.csv), [validation ranking](validation_ranking.csv), [validation ratings](validation_ratings.csv), [test ranking](test_ranking.csv) and [test ratings](test_ratings.csv) for the complete measurements.
+
+## F1 and coverage
+
+At ten suggestions the hybrid achieved macro F1 of 1.3234% and reached 1.2125% of 270,928 catalog editions across the 500 test readers. Coverage depends on the sample size. With only 5,000 recommendation slots the maximum possible coverage in this sample was 1.85%.
+
+## Tutorial benchmarks by title
+
+[Top 50 by tutorial score](Top_50_Tutorial.csv) uses at least 250 interactions per exact title. It reproduces the tutorial average including zeros. Harry Potter and the Prisoner of Azkaban (Book 3) leads at 5.853 across 428 records. This score mixes implicit activity and preference. [Top 50 by explicit mean](Top_50_Explicit.csv) uses the same activity threshold and averages only scores from 1 to 10. The Two Towers leads at 9.331 across 136 explicit ratings from 260 interactions. All original ISBNs remain in the hybrid.
+
+Training on the 70% split produced 217 titles and 526 readers after filtering. For each of 3,014 readers with a high-scoring seed and a new high-scoring test title, the evaluation excluded every title seen in training. It compared the four best remaining neighbors with the four best remaining popularity picks. The test targets included titles outside the pivot.
+
+Model | Precision@4 | Recall@4 | F1@4 | NDCG@4 | Hit rate | Titles reached
+---|---:|---:|---:|---:|---:|---:
+Popularity | 0.722% | 1.146% | 0.714% | 0.01189 | 2.72% | 14
+Cosine | 0.888% | 1.666% | 0.972% | 0.01717 | 3.25% | 213
+
+Cosine reached 0.088% of 242,082 distinct catalog titles. This benchmark has different readers, units and list lengths from the hybrid. Its metrics are not directly comparable. Title grouping can conflate unrelated books. In the tutorial pivot, absent scores and implicit activity both map to zero.
+
+The final refit found 186 titles eligible for popularity. Of 811 readers above 200 records, 810 remained after requiring at least 50 records per title. The pivot has 706 titles and 810 readers. Cosine similarities form a 706 × 706 matrix. [Six tested inputs](Examples.csv) each returned four different recommendations. These examples demonstrate inference, separate from the holdout scores.

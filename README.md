@@ -75,3 +75,13 @@ python src/recommend.py 276725
 The training script needs only Final_Merged_Dataset.csv and Book_Metadata.csv under data/processed. It produces the split audit, model comparisons, selected weights by name and a local models/hybrid.joblib file. Load only artifacts you generated yourself. The notebook builder recreates the notebook from source and executes it using the saved model when available. The notebook also supports direct training with RETRAIN set to True. Regenerate after changing data or model code.
 
 Replace the example number with a User-ID. The command returns ten unseen editions with estimated scores. New IDs get popular books. The recommendation order is based on ranking scores, while the displayed ratings come from a separate predictor. Different editions of one title may appear. No web application is required.
+
+### Tutorial title lookup and Pickle exports
+
+Run `python src/title_models.py` to rebuild the title benchmarks and four files in models/. The Week 2 notebook generates these if missing. The full catalog is books.pkl, the top 50 are in popular.pkl, the filtered pivot is pt.pkl and the pairwise cosine matrix is similarity_scores.pkl. Load only your own trusted exports. These files stay local, along with the hybrid artifact. From the project root try
+
+~~~powershell
+python -c "import sys; sys.path.insert(0,'src'); from title_models import recommend; print(recommend('1984'))"
+~~~
+
+Lookup ignores case and accepts a unique title before a series label or colon. Missing or ambiguous matches return an empty list. Source cover URLs are preserved without checking the remote image servers.

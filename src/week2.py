@@ -266,11 +266,13 @@ def rank_metrics(m, text, rows, names, seed):
             truth[u].add(i)
     discounts = 1 / np.log2(np.arange(K) + 2)
     scores = {name: [] for name in names}
+    coverage = {name: set() for name in names}
     tr = transposes(m, text)
     for start in range(0, len(sample), 8):
         ids = sample[start : start + 8]
         for name, top in rankings(m, text, ids, names, tr).items():
             for u, items in zip(ids, top):
+                coverage[name].update(items)
                 targets = truth[u]
                 hits = np.array([i in targets for i in items])
                 scores[name].append(
@@ -279,6 +281,7 @@ def rank_metrics(m, text, rows, names, seed):
                         hits.sum() / len(targets),
                         hits @ discounts / discounts[: len(targets)].sum(),
                         hits.any(),
+                        2 * hits.sum() / (K + len(targets)),
                     ]
                 )
     cold = (m["seen"][sample].getnnz(axis=1) == 0).sum()
@@ -287,9 +290,10 @@ def rank_metrics(m, text, rows, names, seed):
     )
     df = pd.DataFrame(
         {n: np.mean(v, axis=0) for n, v in scores.items()},
-        index=["Precision@10", "Recall@10", "NDCG@10", "HitRate@10"],
+        index=["Precision@10", "Recall@10", "NDCG@10", "HitRate@10", "F1@10"],
     ).T
     df.index.name = "Model"
+    df["Coverage"] = [len(coverage[n]) / text.shape[0] for n in df.index]
     return df.assign(Eligible=len(eligible), Sample=len(sample), Cold=cold)
 
 

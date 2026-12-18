@@ -1,0 +1,51 @@
+Book-Title,num_ratings,avg_rating,explicit_count,explicit_mean,Book-Author,Image-URL-M
+"The Two Towers (The Lord of the Rings, Part 2)",260,4.880769230769231,136.0,9.330882352941176,J.R.R. TOLKIEN,http://images.amazon.com/images/P/0345339711.01.MZZZZZZZ.jpg
+Harry Potter and the Goblet of Fire (Book 4),387,5.8242894056847545,247.0,9.125506072874494,J. K. Rowling,http://images.amazon.com/images/P/0439139597.01.MZZZZZZZ.jpg
+Harry Potter and the Sorcerer's Stone (Book 1),278,5.737410071942446,176.0,9.0625,J. K. Rowling,http://images.amazon.com/images/P/0590353403.01.MZZZZZZZ.jpg
+Harry Potter and the Order of the Phoenix (Book 5),347,5.501440922190202,211.0,9.04739336492891,J. K. Rowling,http://images.amazon.com/images/P/043935806X.01.MZZZZZZZ.jpg
+Harry Potter and the Prisoner of Azkaban (Book 3),428,5.852803738317757,277.0,9.04332129963899,J. K. Rowling,http://images.amazon.com/images/P/0439136350.01.MZZZZZZZ.jpg
+To Kill a Mockingbird,510,4.7,267.0,8.97752808988764,Harper Lee,http://images.amazon.com/images/P/0446310786.01.MZZZZZZZ.jpg
+Harry Potter and the Sorcerer's Stone (Harry Potter (Paperback)),575,4.895652173913043,315.0,8.936507936507937,J. K. Rowling,http://images.amazon.com/images/P/059035342X.01.MZZZZZZZ.jpg
+"The Fellowship of the Ring (The Lord of the Rings, Part 1)",368,4.948369565217392,205.0,8.882926829268293,J.R.R. TOLKIEN,http://images.amazon.com/images/P/0345339703.01.MZZZZZZZ.jpg
+Harry Potter and the Chamber of Secrets (Book 2),556,5.183453237410072,326.0,8.840490797546012,J. K. Rowling,http://images.amazon.com/images/P/0439064872.01.MZZZZZZZ.jpg
+1984,281,4.476868327402135,143.0,8.797202797202797,George Orwell,http://images.amazon.com/images/P/0451524934.01.MZZZZZZZ.jpg
+The Hobbit : The Enchanting Prelude to The Lord of the Rings,281,5.00711743772242,161.0,8.73913043478261,J.R.R. TOLKIEN,http://images.amazon.com/images/P/0345339681.01.MZZZZZZZ.jpg
+A Prayer for Owen Meany,413,3.7966101694915255,182.0,8.615384615384615,John Irving,http://images.amazon.com/images/P/0345361792.01.MZZZZZZZ.jpg
+Watership Down,312,3.698717948717949,134.0,8.611940298507463,Richard George Adams,http://images.amazon.com/images/P/038039586X.01.MZZZZZZZ.jpg
+"Tuesdays with Morrie: An Old Man, a Young Man, and Life's Greatest Lesson",493,4.354969574036511,250.0,8.588,MITCH ALBOM,http://images.amazon.com/images/P/0385484518.01.MZZZZZZZ.jpg
+The Color Purple,314,3.964968152866242,145.0,8.586206896551724,Alice Walker,http://images.amazon.com/images/P/0671617028.01.MZZZZZZZ.jpg
+Fahrenheit 451,408,4.2745098039215685,204.0,8.549019607843137,Ray Bradbury,http://images.amazon.com/images/P/3257208626.01.MZZZZZZZ.jpg
+Fried Green Tomatoes at the Whistle Stop Cafe,313,3.4345047923322682,126.0,8.531746031746032,Fannie Flagg,http://images.amazon.com/images/P/0070212570.01.MZZZZZZZ.jpg
+The Hitchhiker's Guide to the Galaxy,268,4.3283582089552235,136.0,8.529411764705882,Douglas Adams,http://images.amazon.com/images/P/0671461494.01.MZZZZZZZ.jpg
+The Green Mile,264,3.6818181818181817,114.0,8.526315789473685,Stephen King,http://images.amazon.com/images/P/0671032658.01.MZZZZZZZ.jpg
+Outlander,283,4.173144876325089,139.0,8.496402877697841,DIANA GABALDON,http://images.amazon.com/images/P/0440222915.01.MZZZZZZZ.jpg
+The Secret Life of Bees,774,4.447028423772609,406.0,8.47783251231527,Sue Monk Kidd,http://images.amazon.com/images/P/0142001740.01.MZZZZZZZ.jpg
+Seabiscuit: An American Legend,275,4.098181818181819,133.0,8.473684210526315,LAURA HILLENBRAND,http://images.amazon.com/images/P/0449005615.01.MZZZZZZZ.jpg
+The Handmaid's Tale,311,3.3987138263665595,125.0,8.456,Margaret Atwood,http://images.amazon.com/images/P/0449212602.01.MZZZZZZZ.jpg
+The Da Vinci Code,897,4.647714604236343,494.0,8.43927125506073,Dan Brown,http://images.amazon.com/images/P/0385504209.01.MZZZZZZZ.jpg
+Fast Food Nation: The Dark Side of the All-American Meal,321,4.037383177570093,154.0,8.415584415584416,Eric Schlosser,http://images.amazon.com/images/P/0060938455.01.MZZZZZZZ.jpg
+"The Golden Compass (His Dark Materials, Book 1)",336,4.0,160.0,8.4,PHILIP PULLMAN,http://images.amazon.com/images/P/037582345X.01.MZZZZZZZ.jpg
+Silence of the Lambs,256,3.9609375,121.0,8.380165289256198,Thomas Harris,http://images.amazon.com/images/P/0312924585.01.MZZZZZZZ.jpg
+ANGELA'S ASHES,279,4.075268817204301,136.0,8.360294117647058,Frank McCourt,http://images.amazon.com/images/P/0684874350.01.MZZZZZZZ.jpg
+The Poisonwood Bible,267,3.50187265917603,112.0,8.348214285714286,Barbara Kingsolver,http://images.amazon.com/images/P/0060175400.01.MZZZZZZZ.jpg
+Hard Eight : A Stephanie Plum Novel (A Stephanie Plum Novel),269,3.825278810408922,124.0,8.298387096774194,Janet Evanovich,http://images.amazon.com/images/P/0312983867.01.MZZZZZZZ.jpg
+The Bean Trees,389,4.087403598971722,192.0,8.28125,Barbara Kingsolver,http://images.amazon.com/images/P/0060915544.01.MZZZZZZZ.jpg
+I Know This Much Is True,276,3.1739130434782608,106.0,8.264150943396226,Wally Lamb,http://images.amazon.com/images/P/0060987561.01.MZZZZZZZ.jpg
+Two for the Dough,267,3.4644194756554305,112.0,8.258928571428571,Janet Evanovich,http://images.amazon.com/images/P/0671001795.01.MZZZZZZZ.jpg
+Nickel and Dimed: On (Not) Getting By in America,335,4.28955223880597,174.0,8.258620689655173,Barbara Ehrenreich,http://images.amazon.com/images/P/0805063897.01.MZZZZZZZ.jpg
+Lucky : A Memoir,301,3.6212624584717608,133.0,8.19548872180451,Alice Sebold,http://images.amazon.com/images/P/0316096199.01.MZZZZZZZ.jpg
+The Lovely Bones: A Novel,1295,4.468725868725869,707.0,8.185289957567186,Alice Sebold,http://images.amazon.com/images/P/0316666343.01.MZZZZZZZ.jpg
+The Red Tent (Bestselling Backlist),723,4.334716459197787,383.0,8.182767624020888,Anita Diamant,http://images.amazon.com/images/P/0312195516.01.MZZZZZZZ.jpg
+The Alchemist: A Fable About Following Your Dream,266,3.8759398496240602,126.0,8.182539682539682,Paulo Coelho,http://images.amazon.com/images/P/0062502174.01.MZZZZZZZ.jpg
+The Poisonwood Bible: A Novel,494,3.6093117408906883,218.0,8.178899082568808,Barbara Kingsolver,http://images.amazon.com/images/P/0060930535.01.MZZZZZZZ.jpg
+Prodigal Summer: A Novel,253,4.450592885375494,138.0,8.159420289855072,Barbara Kingsolver,http://images.amazon.com/images/P/0060959037.01.MZZZZZZZ.jpg
+The Joy Luck Club,555,3.0558558558558557,208.0,8.153846153846153,Amy Tan,http://images.amazon.com/images/P/0804106304.01.MZZZZZZZ.jpg
+Bel Canto: A Novel,350,3.702857142857143,159.0,8.150943396226415,Ann Patchett,http://images.amazon.com/images/P/0060934417.01.MZZZZZZZ.jpg
+Where the Heart Is (Oprah's Book Club (Paperback)),585,4.105982905982906,295.0,8.142372881355932,Billie Letts,http://images.amazon.com/images/P/0446672211.01.MZZZZZZZ.jpg
+Into Thin Air : A Personal Account of the Mt. Everest Disaster,372,3.303763440860215,151.0,8.139072847682119,JON KRAKAUER,http://images.amazon.com/images/P/0385494785.01.MZZZZZZZ.jpg
+The Hot Zone,260,2.973076923076923,95.0,8.136842105263158,Richard Preston,http://images.amazon.com/images/P/0385479565.01.MZZZZZZZ.jpg
+Lightning,274,2.627737226277372,89.0,8.089887640449438,Dean R. Koontz,http://images.amazon.com/images/P/0425115801.01.MZZZZZZZ.jpg
+Life of Pi,664,4.088855421686747,336.0,8.080357142857142,Yann Martel,http://images.amazon.com/images/P/0151008116.01.MZZZZZZZ.jpg
+Neverwhere,265,4.449056603773585,146.0,8.075342465753424,Neil Gaiman,http://images.amazon.com/images/P/0380789019.01.MZZZZZZZ.jpg
+Misery,291,3.718213058419244,134.0,8.074626865671641,Stephen King,http://images.amazon.com/images/P/0451153553.01.MZZZZZZZ.jpg
+Seven Up (A Stephanie Plum Novel),278,3.8884892086330933,134.0,8.067164179104477,Janet Evanovich,http://images.amazon.com/images/P/0312265840.01.MZZZZZZZ.jpg
