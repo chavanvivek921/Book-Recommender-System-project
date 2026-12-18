@@ -235,7 +235,7 @@ def main():
             u[G]
             == np.select(
                 [age < 1, age <= 12, age <= 18, age <= 59],
-                groups[:4],
+                [groups[-1], *groups[:3]],
                 default="Seniors",
             )
         ).all()
@@ -279,4 +279,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

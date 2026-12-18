@@ -1,0 +1,8 @@
+Table,Stage,Rows,Columns,Duplicates,RepeatedKeys,Missing
+Books,Raw,271360,8,0,0,6
+Users,Raw,278858,3,0,0,110762
+Ratings,Raw,1149780,3,0,0,0
+Books,Clean,270928,8,0,0,4569
+Users,Clean,278858,5,0,0,111544
+Ratings,Clean,1134401,4,0,0,0
+Merged,Final,1030986,5,0,0,0
