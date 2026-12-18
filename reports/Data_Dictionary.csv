@@ -1,0 +1,22 @@
+Field,Logical type,Meaning
+ISBN,text,Edition identifier with verified ISBN-10 or ISBN-13 checksum. Read as text
+User-ID,integer,Positive reader key
+Book-Rating,integer,Zero for implicit activity or 1 to 10 for explicit feedback
+Rating-Type,category,Implicit or Explicit
+Age-Group,category,Children 1–12 / Adolescents 13–18 / Adults 19–59 / Seniors 60–100 / Unknown
+Book-Title,text,Edition title or Unknown
+Book-Author,text,Source credit or Unknown
+Publisher,text,Source publisher or Unknown
+Year-Of-Publication,nullable integer,1450 through 2026 or blank
+Image-URL-S,text,Small cover URL in Book_Metadata
+Image-URL-M,text,Medium cover URL in Book_Metadata
+Image-URL-L,text,Large cover URL in Book_Metadata
+Location,text,Normalized free text in Cleaned_Users
+Country,text,Approximate last location component or Unknown
+Age,nullable integer,Reported years from 1 through 100 or blank
+Interactions,integer,Linked rows per reader or edition including implicit feedback
+Explicit,integer,Count of scores above zero by edition
+Mean,nullable float,Edition mean across explicit scores only. Blank when none
+mean,float,Mean explicit score by age band
+size,integer,Explicit scores by age band
+Users,integer,Linked readers by age band
