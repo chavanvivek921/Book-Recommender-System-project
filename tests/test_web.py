@@ -20,8 +20,12 @@ class WebTests(unittest.TestCase):
         self.assertEqual(set(data["rated"] + data["activity"]) - seeds, set())
 
     def test_home(self):
-        for url in ["/", "/?sort=activity"]:
+        for url in ["/", "/?sort=rated"]:
             self.assertEqual(self.client.get(url).data.count(b"<article "), 50)
+        for path, mode in [("/", "activity"), ("/?sort=rated", "rated")]:
+            html = self.client.get(path).get_data(as_text=True)
+            self.assertIn("Top 50 Books", html)
+            self.assertEqual(html.split('data-key="')[1][:10], data[mode][0])
         self.assertEqual(self.client.get("/health").json["searchable"], len(seeds))
 
     def test_search(self):

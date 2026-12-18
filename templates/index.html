@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if seed %}Books like {{ books[seed].title }}{% else %}Discover your next read{% endif %} · P735 Book Recommendation</title>
-<link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script>
+<link rel="stylesheet" href="/static/style.css?v=735dark"><script defer src="/static/app.js"></script>
 </head>
 <body data-page="{{ page }}">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -12,35 +12,34 @@
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></symbol>
 </svg>
 <header><nav class="wrap">
-<a href="/" class="logo"><svg viewBox="0 0 42 39" aria-hidden="true"><path fill="#186356" d="M19 35Q14 28 2 28V7Q14 7 19 15ZM23 35Q28 28 40 28V7Q28 7 23 15Z"/><path fill="#df6b41" d="M21 14Q13 8 21 0Q29 8 21 14"/></svg>Leafmark</a>
-<a class="navlink {{ 'current' if page=='home' }}" href="/">Discover</a>
-<a class="navlink {{ 'current' if page in ['results','search'] }}" href="/recommend">Find similar</a>
-<a class="saved" href="/saved"><svg><use href="#bookmark"/></svg><span>My shelf</span> <b id="count">0</b></a>
+<a href="/" class="logo"><svg viewBox="0 0 42 39" aria-hidden="true"><path fill="#ffffff" d="M19 35Q14 28 2 28V7Q14 7 19 15ZM23 35Q28 28 40 28V7Q28 7 23 15Z"/><path fill="#ffd074" d="M21 14Q13 8 21 0Q29 8 21 14"/></svg>Leafmark</a>
+<a class="navlink {{ 'current' if page=='home' }}" href="/">Home</a>
+<a class="navlink {{ 'current' if page in ['results','search'] }}" href="/recommend">Recommend</a>
+<a class="saved" aria-label="My shelf" href="/saved"><svg><use href="#bookmark"/></svg><span>My shelf</span> <b id="count">0</b></a>
 </nav></header>
 <main class="wrap">
 {% if page in ['home','search'] %}
-<section class="hero {{ 'short' if page!='home' }}">
-<div class="intro">
-{% if page=='home' %}
-<div class="eyebrow"><i></i> P735 Book Recommendation</div>
-<h1>Find your next<br><em>favorite book.</em></h1>
-<p>Start with a book you love. Get four picks to read next.</p>
-{% else %}<h1>Find similar books</h1><p>Search {{ seeds|length }} titles by book or author.</p>{% endif %}
+<section class="intro">
+{% if page=='home' %}<h1>Top 50 Books</h1>
+{% else %}<h1>Find similar books</h1>{% endif %}
 <form action="/recommend_books" method="post" role="search" autocomplete="off">
 <svg><use href="#lens"/></svg>
 <input name="user_input" type="search" aria-label="Book title or author" aria-controls="suggestions" aria-expanded="false" placeholder="Enter a title or author" required maxlength="250" value="{{ q|default('') }}">
 <button class="primary">Find books <svg><use href="#arrow"/></svg></button>
 <div id="suggestions" hidden></div>
 </form>
-<div class="examples">Try {% for t in ['1984','The Hobbit','The Da Vinci Code'] %}<a href="/recommend?q={{ t|urlencode }}">{{ t }}</a>{% endfor %}</div>
-</div>
-{% if page=='home' %}<img class="art" src="/static/reading.svg" alt="">{% endif %}
 </section>
+{% if page=='search' %}
+<p>Search {{ seeds|length }} titles by book or author.</p>
+<div class="examples">Try {% for t in ['1984','The Hobbit','The Da Vinci Code'] %}<a href="/recommend?q={{ t|urlencode }}">{{ t }}</a>{% endfor %}</div>
+{% endif %}
 {% endif %}
 <section class="collection">
 {% if page=='home' %}
-<div class="row"><h2>Top 50 books</h2><div class="toggle"><a href="/#top" class="{{ 'on' if mode=='rated' }}">Highest rated</a><a href="/?sort=activity#top" class="{{ 'on' if mode=='activity' }}">Popularity</a></div></div>
-<p id="top">{{ 'Average reader ratings' if mode=='rated' else 'Activity scores include unscored interactions as zeros' }} · At least 250 interactions per title</p>
+<div class="row filters">
+<div class="toggle"><a href="/" class="{{ 'on' if mode=='activity' }}">Popular</a><a href="/?sort=rated" class="{{ 'on' if mode=='rated' }}">Highest rated</a></div>
+<small>{{ 'Average of explicit ratings only' if mode=='rated' else 'Popularity scores include unscored interactions as zeros' }}</small>
+</div>
 {% elif page=='results' %}
 <a class="back" href="/recommend">← Search another book</a>
 <div class="row"><div><div class="eyebrow">Because you liked</div><h2>{{ books[seed].title }}</h2></div>
@@ -63,7 +62,7 @@
 </a></div>
 <h3><a href="{{ '/recommend?id='+k if k in seeds else 'https://openlibrary.org/isbn/'+k }}">{{ book.title }}</a></h3>
 <div class="author">{{ book.author }}</div>
-{% if page=='home' %}<div class="stats"><strong>★</strong> {{ '%.2f'|format(book[mode][0]) }} <span>· {{ book[mode][1] }} {{ 'ratings' if mode=='rated' else 'interactions' }}</span></div>
+{% if page=='home' %}<div class="stats"><strong>★</strong> {{ '%.2f'|format(book[mode][0]) }} <span>{{ book[mode][1] }} {{ 'ratings' if mode=='rated' else 'interactions' }}</span></div>
 {% elif k in seeds %}<a class="more" href="/recommend?id={{ k }}">Find similar →</a>{% else %}<a class="more" href="https://openlibrary.org/isbn/{{ k }}">Open Library ↗</a>{% endif %}
 </article>
 {% endfor %}

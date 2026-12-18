@@ -50,7 +50,7 @@ def context():
 
 @app.get("/")
 def home():
-    mode = "activity" if request.args.get("sort") == "activity" else "rated"
+    mode = "rated" if request.args.get("sort") == "rated" else "activity"
     return render_template("index.html", mode=mode, items=data[mode], page="home")
 
 
