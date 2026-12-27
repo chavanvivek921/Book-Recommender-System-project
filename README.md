@@ -1,24 +1,62 @@
-# Leafmark | P735 Book Recommendation · Week 3
+# Leafmark · Book Recommendation System
 
-Leafmark is a Flask book discovery app backed by the Week 2 models. Search for a title or author, select a book and compare four hybrid recommendations with four titles that have similar reader ratings. Browse the two top-50 lists or save up to 100 books in the current browser.
+**P735** · Python · Flask · Collaborative filtering · Hybrid ranking
 
-## Live on Render
+[Open Leafmark](https://leafmark-708.onrender.com/) · [Try *1984*](https://leafmark-708.onrender.com/recommend?id=0451524934) · [Highest rated books](https://leafmark-708.onrender.com/?sort=rated) · [Evaluation report](reports/week2/Results.md)
 
-[Open Leafmark](https://leafmark-708.onrender.com/) · [Health check](https://leafmark-708.onrender.com/health) · [Try 1984](https://leafmark-708.onrender.com/recommend?id=0451524934)
+Find a book you enjoyed, then compare two ways to choose your next read. **Hybrid picks** combines several signals from a one-book reading profile. **Similar ratings** finds books that readers scored in similar patterns. Each mode returns four suggestions when available.
 
-Render hosts the Flask service on Free compute in Oregon. The first visit after inactivity can take longer while the service wakes up. The GitHub source branch is named `week3-heroku` for historical reasons. Deploys are manual. To release an update, run the tests, push to this branch and select **Manual Deploy → Deploy latest commit** for leafmark-708 in Render. Verify /health, search and both recommendation modes. The checked-in render.yaml documents the configuration for reproducing the service. No database or persistent disk is required.
+## Try the app
+
+1. Search for a title or author and select a book from the results.
+2. Switch between **Hybrid picks** and **Similar ratings** to compare the lists.
+3. Bookmark up to 100 books in **My shelf**. The shelf stays in the current browser and does not affect rankings.
+
+The app offers 707 starting titles. Of these, 706 support both modes. A recommendation outside the searchable set links to Open Library.
+
+## What the evaluation measured
+
+The Week 2 experiment asked whether a reader’s top ten suggestions included at least one hidden book they rated 8/10 or higher.
+
+| Ranking method | Readers with a hit out of 500 | Hit rate |
+| --- | ---: | ---: |
+| SVD | 10 | 2.0% |
+| Item KNN | 10 | 2.0% |
+| Content | 19 | 3.8% |
+| Popularity | 20 | 4.0% |
+| User KNN | 28 | 5.6% |
+| Hybrid | 39 | 7.8% |
+
+The hybrid reached 19 more readers than popularity in this sample. Most readers still had no measured hit. These results describe the offline reader experiment. The website starts from one selected book, so its performance needs a separate evaluation.
+
+## Choose a starting point
+
+| Goal | Where to start |
+| --- | --- |
+| Run the website without downloading the training data | [Local app setup](#run-locally) |
+| Clean and join the three CSV files | [Week 1 notebook](notebooks/Week_1_EDA_and_Data_Cleaning.ipynb) |
+| Train and compare recommenders | [Week 2 notebook](notebooks/Week_2_Hybrid_Recommendation.ipynb) |
+| Run the notebooks in Drive | [Google Colab setup](#run-in-google-colab) |
+| Refresh the website after training | [Model export](#model-handoff) |
 
 ## Run locally
 
-Use Python 3.13 for parity with Render. The web app requires only the checked-in catalog, app.py, templates, static assets and web dependencies.
+Use Python 3.13 for the Flask app. From the repository root, run these commands in Windows PowerShell. The repository includes the precomputed catalogue.
 
 ~~~powershell
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python app.py
+py -3.13 -m venv .venv-web
+.\.venv-web\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv-web\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv-web\Scripts\python.exe app.py
 ~~~
 
-Open http://127.0.0.1:5000/ or set PORT to choose another port. The app uses no database. Bookmarks use local browser storage. Viewing a shelf sends its ISBN list to the app in the URL. Cover requests go directly to Open Library and may fail or be rate limited. A typographic cover remains visible when no image loads.
+Open [the local app](http://127.0.0.1:5000/) and check [service health](http://127.0.0.1:5000/health). Set `PORT` to change the default port. No database is required.
+
+**Privacy and covers.** Opening a saved shelf sends its ISBNs to the server in the URL. The browser requests cover images from Open Library. A text cover appears if an image is unavailable.
+
+## Render deployment
+
+The default GitHub branch is `main`. The [Render configuration](render.yaml) points to `week3-heroku`. Check the service branch before releasing updates. For a manual release, run the tests, push the tested changes to the configured branch, then choose **Manual Deploy → Deploy latest commit** in Render. Check [service health](https://leafmark-708.onrender.com/health), search and both recommendation modes. The free service may take a moment to wake up.
 
 ## Model handoff
 
@@ -28,7 +66,7 @@ The web server reads catalog.json. It contains public book details and precomput
 - **Similar ratings** retrieves the four closest title vectors in the original cosine matrix. It covers 706 of the 707 starting titles. The additional starting title only has hybrid picks. Other suggested books link out to Open Library when no further lookup is available.
 - **Highest rated** averages explicit ratings. **Popularity** reproduces the tutorial score including zero feedback. Both require at least 250 interactions. Search covers the starting titles, not every edition in the training data.
 
-## Optional Heroku configuration
+<details>\n<summary>Optional Heroku deployment</summary>\n
 
 The Python build uses .python-version, requirements.txt and the root Procfile. Gunicorn listens on the assigned PORT. No paid add-ons are required. Use an authorized existing app with funded web capacity. Check the target and current release before deploying since this replaces the running app. From the Week 3 branch, after Heroku sign-in and setting HEROKU_APP to the intended name, run
 
@@ -43,7 +81,7 @@ heroku open /health --app $env:HEROKU_APP
 
 Expect status ok and 707 searchable titles in this snapshot. Verify both recommendation modes for 1984, unknown-title handling and bookmarks on the public URL. If the deployment fails, inspect the build log and `heroku logs --tail --app $env:HEROKU_APP`. For a regression, roll back to the previous known-good release from the Heroku dashboard.
 
-## Week 1 | Book Recommendation
+</details>\n\n## Week 1 · Data preparation and exploration
 
 Week 1 prepares reader activity for book discovery. A future popularity list needs evidence of reach, while personalized suggestions need trustworthy links between readers and editions.
 
@@ -59,7 +97,7 @@ To regenerate the processed files, first run the [Week 1 notebook](notebooks/Wee
 
 Week 2 saves hybrid.joblib, four Pickle files and two validation manifests in `Project_708/models/`. Evaluation tables and the comparison chart go in `Project_708/reports/week2/`. Compatible saved artifacts are reused. Missing outputs, changes to either CSV or incompatible runtime versions trigger a fresh fit. Use only model files you trust. To force a fresh fit after editing the algorithms, set RETRAIN to True. Use `recommend_reader(user_id)` for a personalized list or `recommend("1984")` for similar titles.
 
-## Reproduce on Windows
+## Reproduce the analysis on Windows
 
 Use Python 3.14 (tested on 3.14.6). From the repository root, put the three original UTF-8 CSV files in data/raw with the names below. Keep the source copies unchanged. The public repository excludes row-level data and executed previews.
 
@@ -108,13 +146,13 @@ The final table has **1,030,986 unique pairs**, 92,100 readers and 269,726 editi
 - **data/processed/** contains Cleaned_Books.csv, Cleaned_Users.csv and Cleaned_Ratings.csv before reference filtering. Book_Metadata.csv retains cover URLs. Final_Merged_Dataset.csv contains User-ID, ISBN, Book-Rating, Rating-Type and Age-Group. Book_Summary.csv and User_Summary.csv describe linked records only.
 - **notebooks/** contains the full analysis and local executed copy. **src/** contains preprocessing, analysis, notebook generation and disk verification.
 - **reports/** contains the [cleaning audit](reports/Data_Cleaning_Report.md), field profiles, quality checks, rankings, review notes and 13 charts under figures/. The private subfolder contains local exceptions and active reader IDs.
-- **requirements.txt** pins the main dependencies. **.gitignore** excludes local datasets and private outputs.
+- **requirements-analysis.txt** lists the analysis dependencies. **.gitignore** excludes local datasets and private outputs.
 
 ## Week 2 handoff
 
 The possible matrix has 24,841,764,600 cells and is 99.995850% empty. Keep the interaction table sparse. The 811 users above 200 events and 2,163 editions with at least 50 events are exploratory counts only. All eligible pairs remain. Use [the top 50](reports/Top_50_Popular_Books.csv) for descriptive review. Rebuild popularity statistics within the training split before any future evaluation.
 
-## Week 2 | Hybrid recommendations
+## Week 2 · Hybrid recommendations
 
 [Notebook](notebooks/Week_2_Hybrid_Recommendation.ipynb) · [Model comparison](reports/week2/Results.md)
 
